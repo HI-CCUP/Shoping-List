@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ShoppingList.ViewModels"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             xmlns:controls="clr-namespace:ShoppingList.Views.Controls"
+             x:Class="ShoppingList.Views.MainPage"
+             x:Name="PageRoot"
+             x:DataType="vm:MainViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="14" Spacing="12">
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="End">
+                <Button Text="Eksportuj listę" Command="{Binding ExportListCommand}" />
+                <Button Text="Importuj listę" Command="{Binding ImportListCommand}" />
+            </HorizontalStackLayout>
+
+            <Border StrokeShape="RoundRectangle 8" Padding="10" Stroke="#DDDDDD">
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                    <Entry Grid.Column="0"
+                           Placeholder="Nowa kategoria (np. AGD)..."
+                           Text="{Binding NewCategoryName}" />
+                    <Button Grid.Column="1"
+                            Text="Dodaj kategorię"
+                            Command="{Binding AddCategoryCommand}" />
+                </Grid>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 8" Padding="12" Stroke="#CCCCCC" BackgroundColor="#F9F9F9">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Dodaj nowy produkt" FontAttributes="Bold" FontSize="16" />
+
+                    <Grid ColumnDefinitions="2*, *, *" ColumnSpacing="8">
+                        <Entry Grid.Column="0" Placeholder="Nazwa produktu" Text="{Binding NewProductName}" />
+                        <Entry Grid.Column="1" Placeholder="Ilość" Keyboard="Numeric" Text="{Binding NewProductQuantity}" />
+                        <Picker Grid.Column="2" Title="Jednostka" ItemsSource="{Binding AvailableUnits}" SelectedItem="{Binding SelectedUnit}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*, *, Auto" ColumnSpacing="8">
+                        <Picker Grid.Column="0" Title="Kategoria" ItemsSource="{Binding AvailableCategories}" SelectedItem="{Binding SelectedCategory}" />
+                        <Picker Grid.Column="1" Title="Sklep" ItemsSource="{Binding AvailableStores}" SelectedItem="{Binding SelectedStore}" />
+                        <HorizontalStackLayout Grid.Column="2" VerticalOptions="Center">
+                            <CheckBox IsChecked="{Binding NewProductIsOptional}" />
+                            <Label Text="Opcjonalny" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <Button Text="Dodaj do listy" Command="{Binding AddProductCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding CategoryGroups}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="{x:Null}">
+                        <controls:CategorySectionView
+                            DeleteProductCommand="{Binding BindingContext.DeleteProductCommand, Source={x:Reference PageRoot}}"
+                            ProductChangedCommand="{Binding BindingContext.ProductChangedCommand, Source={x:Reference PageRoot}}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

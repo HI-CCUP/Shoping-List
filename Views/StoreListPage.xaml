@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ShoppingList.ViewModels"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             xmlns:controls="clr-namespace:ShoppingList.Views.Controls"
+             x:Class="ShoppingList.Views.StoreListPage"
+             x:Name="StorePageRoot"
+             x:DataType="vm:StoreListViewModel"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto, *"
+            Padding="14"
+            RowSpacing="10">
+        <Grid Grid.Row="0"
+                ColumnDefinitions="*, *"
+                ColumnSpacing="10">
+            <Picker Grid.Column="0"
+                    Title="Wybierz sklep"
+                    ItemsSource="{Binding StoreFilters}"
+                    SelectedItem="{Binding SelectedStoreFilter}"/>
+
+            <Picker Grid.Column="1"
+                    Title="Sortuj według"
+                    ItemsSource="{Binding SortOptions}"
+                    SelectedItem="{Binding SelectedSortOption}"/>
+        </Grid>
+
+        <CollectionView Grid.Row="1"
+                ItemsSource="{Binding FilteredProducts}">
+            <CollectionView.EmptyView>
+                <Label Text="Brak produktów do kupienia dla wybranych kryteriów."
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="Gray"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="{x:Null}">
+                    <controls:ProductItemView
+                        DeleteCommand="{Binding BindingContext.DeleteProductCommand, Source={x:Reference StorePageRoot}}"
+                        ItemChangedCommand="{Binding BindingContext.ProductChangedCommand, Source={x:Reference StorePageRoot}}"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
