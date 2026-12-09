@@ -13,8 +13,8 @@
         <VerticalStackLayout Padding="14" Spacing="12">
 
             <HorizontalStackLayout Spacing="10" HorizontalOptions="End">
-                <Button Text="Eksportuj listę" Command="{Binding ExportListCommand}" />
-                <Button Text="Importuj listę" Command="{Binding ImportListCommand}" />
+                <Button Text="{StaticResource export_list_text}" Command="{Binding ExportListCommand}" />
+                <Button Text="{StaticResource import_list_text}" Command="{Binding ImportListCommand}" />
             </HorizontalStackLayout>
 
             <Border StrokeShape="RoundRectangle 8" Padding="10" Stroke="#DDDDDD">
@@ -23,31 +23,31 @@
                            Placeholder="Nowa kategoria (np. AGD)..."
                            Text="{Binding NewCategoryName}" />
                     <Button Grid.Column="1"
-                            Text="Dodaj kategorię"
+                            Text="{StaticResource add_category_text}"
                             Command="{Binding AddCategoryCommand}" />
                 </Grid>
             </Border>
 
             <Border StrokeShape="RoundRectangle 8" Padding="12" Stroke="#CCCCCC" BackgroundColor="#F9F9F9">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Dodaj nowy produkt" FontAttributes="Bold" FontSize="16" />
+                    <Label Text="{StaticResource add_new_product_text}" FontAttributes="Bold" FontSize="16" />
 
                     <Grid ColumnDefinitions="2*, *, *" ColumnSpacing="8">
-                        <Entry Grid.Column="0" Placeholder="Nazwa produktu" Text="{Binding NewProductName}" />
-                        <Entry Grid.Column="1" Placeholder="Ilość" Keyboard="Numeric" Text="{Binding NewProductQuantity}" />
-                        <Picker Grid.Column="2" Title="Jednostka" ItemsSource="{Binding AvailableUnits}" SelectedItem="{Binding SelectedUnit}" />
+                        <Entry Grid.Column="0" Placeholder="{StaticResource product_name_text}" Text="{Binding NewProductName}" />
+                        <Entry Grid.Column="1" Placeholder="{StaticResource quantity_text}" Keyboard="Numeric" Text="{Binding NewProductQuantity}" />
+                        <Picker Grid.Column="2" Title="{StaticResource unit_text}" ItemsSource="{Binding AvailableUnits}" SelectedItem="{Binding SelectedUnit}" />
                     </Grid>
 
                     <Grid ColumnDefinitions="*, *, Auto" ColumnSpacing="8">
-                        <Picker Grid.Column="0" Title="Kategoria" ItemsSource="{Binding AvailableCategories}" SelectedItem="{Binding SelectedCategory}" />
-                        <Picker Grid.Column="1" Title="Sklep" ItemsSource="{Binding AvailableStores}" SelectedItem="{Binding SelectedStore}" />
+                        <Picker Grid.Column="0" Title="{StaticResource category_text}" ItemsSource="{Binding AvailableCategories}" SelectedItem="{Binding SelectedCategory}" />
+                        <Picker Grid.Column="1" Title="{StaticResource shop_text}" ItemsSource="{Binding AvailableStores}" SelectedItem="{Binding SelectedStore}" />
                         <HorizontalStackLayout Grid.Column="2" VerticalOptions="Center">
                             <CheckBox IsChecked="{Binding NewProductIsOptional}" />
-                            <Label Text="Opcjonalny" VerticalOptions="Center" />
+                            <Label Text="{StaticResource optional_text}" VerticalOptions="Center" />
                         </HorizontalStackLayout>
                     </Grid>
 
-                    <Button Text="Dodaj do listy" Command="{Binding AddProductCommand}" />
+                    <Button Text="{StaticResource add_text}" Command="{Binding AddProductCommand}" />
                 </VerticalStackLayout>
             </Border>
 

@@ -65,7 +65,7 @@
                                     </BindableLayout.ItemTemplate>
                                 </VerticalStackLayout>
 
-                                <Button Text="Importuj składniki do listy zakupów"
+                                <Button Text="{StaticResource import_text}"
                                         Command="{Binding BindingContext.ImportRecipeToShoppingListCommand, Source={x:Reference RecipesPageRoot}}"
                                         CommandParameter="{Binding .}" />
                             </VerticalStackLayout>

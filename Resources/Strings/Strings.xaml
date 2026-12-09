@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="ShoppingList.Resources.Strings.Strings">
+    <x:String x:Key="choose_shop">Wybierz sklep</x:String>
+    <x:String x:Key="no_products_text">Brak produktów do kupienia dla wybranych kryteriów.</x:String>
+    <x:String x:Key="sort_text">Sortuj według</x:String>
+    <x:String x:Key="import_text">Importuj składniki do listy zakupów</x:String>
+    <x:String x:Key="add_text">Dodaj do listy</x:String>
+    <x:String x:Key="optional_text">Opcjonalny</x:String>
+    <x:String x:Key="shop_text">Sklep</x:String>
+    <x:String x:Key="category_text">Kategoria</x:String>
+    <x:String x:Key="export_list_text">Eksportuj listę</x:String>
+    <x:String x:Key="import_list_text">Importuj listę</x:String>
+    <x:String x:Key="add_category_text">Dodaj kategorię</x:String>
+    <x:String x:Key="add_new_product_text">Dodaj nowy produkt</x:String>
+    <x:String x:Key="product_name_text">Nazwa produktu</x:String>
+    <x:String x:Key="quantity_text">Ilość</x:String>
+    <x:String x:Key="unit_text">Jednostka</x:String>
+    
+</ResourceDictionary>
